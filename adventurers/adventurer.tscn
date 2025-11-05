@@ -1,0 +1,8 @@
+[gd_scene load_steps=2 format=3 uid="uid://8k0xm8lea11x"]
+
+[ext_resource type="ArrayMesh" uid="uid://5gg535afmlf4" path="res://resources/cube_small.res" id="1_yamtx"]
+
+[node name="Adventurer" type="Node3D"]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+mesh = ExtResource("1_yamtx")

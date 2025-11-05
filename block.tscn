@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3 uid="uid://djpvitwcapejx"]
+
+[ext_resource type="ArrayMesh" uid="uid://cua5uqjraftwd" path="res://resources/cube.res" id="1_im0tn"]
+[ext_resource type="Material" uid="uid://crumjycw6wflr" path="res://materials/Sand.tres" id="2_xfwl5"]
+
+[node name="Block" type="Node3D"]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+mesh = ExtResource("1_im0tn")
+surface_material_override/0 = ExtResource("2_xfwl5")

@@ -1,0 +1,19 @@
+[gd_scene load_steps=4 format=3 uid="uid://cgufpl35fd1me"]
+
+[ext_resource type="Script" uid="uid://cvjp54wvgm8mb" path="res://traps/shooter.gd" id="1_mmx2x"]
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_fx2qr"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_876kx"]
+albedo_color = Color(1, 1, 0, 1)
+
+[node name="wallShooter" type="Node3D"]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.1, 0, 0, 0, -4.371139e-09, 0.1, 0, -0.1, -4.371139e-09, 0.5, 0.5, -0.1)
+mesh = SubResource("CylinderMesh_fx2qr")
+surface_material_override/0 = SubResource("StandardMaterial3D_876kx")
+
+[node name="Shooter" type="Node3D" parent="."]
+script = ExtResource("1_mmx2x")
+metadata/_custom_type_script = "uid://cvjp54wvgm8mb"
