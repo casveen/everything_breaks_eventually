@@ -1,6 +1,32 @@
-[gd_scene load_steps=4 format=3 uid="uid://cgufpl35fd1me"]
+[gd_scene load_steps=14 format=3 uid="uid://cgufpl35fd1me"]
 
-[ext_resource type="Script" uid="uid://cvjp54wvgm8mb" path="res://traps/shooter.gd" id="1_mmx2x"]
+[ext_resource type="Script" uid="uid://dqg52m5m8rye2" path="res://traps/trap.gd" id="1_u8tak"]
+[ext_resource type="Script" uid="uid://1l3k5pum5s1b" path="res://traps/attributes/attribute.gd" id="2_rcqqt"]
+[ext_resource type="Script" uid="uid://mlcwqptqj6gi" path="res://traps/attributes/spawner.gd" id="3_d5t7g"]
+[ext_resource type="Script" uid="uid://cm0jn3s1qwbm2" path="res://traps/attributes/spawnPatterns/atSource.gd" id="4_ijx5r"]
+[ext_resource type="PackedScene" uid="uid://cy4lj1gb186bb" path="res://traps/dart.tscn" id="5_sfhgo"]
+[ext_resource type="Script" uid="uid://dl3q235h5m38t" path="res://traps/movement/until.gd" id="6_odji5"]
+[ext_resource type="Script" uid="uid://b8c00tlvkrs1y" path="res://traps/movement/nomovement.gd" id="7_pqvlk"]
+
+[sub_resource type="Resource" id="Resource_43ej7"]
+script = ExtResource("4_ijx5r")
+metadata/_custom_type_script = "uid://cm0jn3s1qwbm2"
+
+[sub_resource type="Resource" id="Resource_ncujx"]
+script = ExtResource("6_odji5")
+metadata/_custom_type_script = "uid://dl3q235h5m38t"
+
+[sub_resource type="Resource" id="Resource_n6f02"]
+script = ExtResource("3_d5t7g")
+spawn_scene = ExtResource("5_sfhgo")
+spawned_movement = SubResource("Resource_ncujx")
+spawn_pattern = SubResource("Resource_43ej7")
+spawn_once = false
+metadata/_custom_type_script = "uid://mlcwqptqj6gi"
+
+[sub_resource type="Resource" id="Resource_3e8iq"]
+script = ExtResource("7_pqvlk")
+metadata/_custom_type_script = "uid://b8c00tlvkrs1y"
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_fx2qr"]
 
@@ -8,12 +34,12 @@
 albedo_color = Color(1, 1, 0, 1)
 
 [node name="wallShooter" type="Node3D"]
+script = ExtResource("1_u8tak")
+attributes = Array[ExtResource("2_rcqqt")]([SubResource("Resource_n6f02")])
+movement = SubResource("Resource_3e8iq")
+metadata/_custom_type_script = "uid://dqg52m5m8rye2"
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="."]
-transform = Transform3D(0.1, 0, 0, 0, -4.371139e-09, 0.1, 0, -0.1, -4.371139e-09, 0.5, 0.5, -0.1)
+transform = Transform3D(0.1, 0, 0, 0, -4.371139e-09, 0.1, 0, -0.1, -4.371139e-09, 0.5, 0.5, 0)
 mesh = SubResource("CylinderMesh_fx2qr")
 surface_material_override/0 = SubResource("StandardMaterial3D_876kx")
-
-[node name="Shooter" type="Node3D" parent="."]
-script = ExtResource("1_mmx2x")
-metadata/_custom_type_script = "uid://cvjp54wvgm8mb"

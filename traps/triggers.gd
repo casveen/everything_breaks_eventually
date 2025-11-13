@@ -6,4 +6,4 @@ class_name Triggers
 ##################
 
 @export
-var triggers : TriggeredTrap
+var triggers : Triggered

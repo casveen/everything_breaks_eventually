@@ -1,4 +1,4 @@
 extends Node3D
-class_name TriggeredTrap
+class_name Triggered
 
 #ontrigger stuff
