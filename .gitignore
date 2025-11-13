@@ -6,6 +6,9 @@
 .import/
 export.cfg
 export_credentials.cfg
+*.import
+*.md5
+*.uid
 
 # Imported translations (automatically generated from CSV files)
 *.translation
@@ -14,3 +17,65 @@ export_credentials.cfg
 .mono/
 data_*/
 mono_crash.*.json
+
+# System/tool-specific
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+[Dd]esktop.ini
+
+# Visual Studio cache directory
+.vs/
+
+# Rider
+.idea/
+*.sln
+*.csproj
+
+# Visual Studio Code
+.vscode/
+*.code-workspace
+
+# Backup files
+*~
+*.bak
+*.swp
+*.swo
+*.tmp
+
+# Build results
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+[Aa][Rr][Mm]/
+[Aa][Rr][Mm]64/
+bld/
+[Bb]in/
+[Oo]bj/
+
+# Export presets (uncomment if you don't want to version control export settings)
+# export_presets.cfg
+
+# Exported projects (builds)
+*.exe
+*.zip
+*.pck
+*.dmg
+*.app
+*.apk
+*.x86_64
+*.x86
+
+# Logs
+*.log
+
+# OS generated files
+*.pid
+*.seed
+*.pid.lock
+
