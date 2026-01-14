@@ -1,0 +1,30 @@
+[gd_scene load_steps=9 format=3 uid="uid://1ul5gei2swtl"]
+
+[ext_resource type="Script" uid="uid://dqg52m5m8rye2" path="res://traps/trap.gd" id="1_1suu8"]
+[ext_resource type="Script" uid="uid://1l3k5pum5s1b" path="res://traps/attributes/attribute.gd" id="2_24f4t"]
+[ext_resource type="Script" uid="uid://ck5840x676n84" path="res://traps/attributes/trigger.gd" id="3_8encd"]
+[ext_resource type="Script" uid="uid://b8c00tlvkrs1y" path="res://traps/movement/nomovement.gd" id="4_6wuvf"]
+
+[sub_resource type="Resource" id="Resource_k1ist"]
+script = ExtResource("3_8encd")
+metadata/_custom_type_script = "uid://ck5840x676n84"
+
+[sub_resource type="Resource" id="Resource_n5gmh"]
+script = ExtResource("4_6wuvf")
+metadata/_custom_type_script = "uid://b8c00tlvkrs1y"
+
+[sub_resource type="BoxMesh" id="BoxMesh_w3lxx"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tm6rb"]
+albedo_color = Color(1, 0, 0, 1)
+
+[node name="PressurePlate" type="Node3D"]
+script = ExtResource("1_1suu8")
+attributes = Array[ExtResource("2_24f4t")]([SubResource("Resource_k1ist")])
+movement = SubResource("Resource_n5gmh")
+metadata/_custom_type_script = "uid://dqg52m5m8rye2"
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.1, 0, 0, 0, 1, 0.5, 0.05, -0.5)
+mesh = SubResource("BoxMesh_w3lxx")
+surface_material_override/0 = SubResource("StandardMaterial3D_tm6rb")

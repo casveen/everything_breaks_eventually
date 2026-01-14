@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://b23gcn5vf11gt"]
+
+[ext_resource type="Script" uid="uid://dqg52m5m8rye2" path="res://traps/trap.gd" id="1_1qpna"]
+
+[node name="Trap" type="Node3D" groups=["Movers"]]
+script = ExtResource("1_1qpna")
